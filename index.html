@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIES HOUSE DIARIES — Mockup nuevo blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Trirong:wght@300;400;500;600&family=Quattrocento+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #efecec;
+    --bg-dark: #2c332f;
+    --bg-darker: #303a2f;
+    --text: #252525;
+    --text-soft: #505655;
+    --text-invert: #efecec;
+    --brand: #3a7d5d;
+    --brand-hover: #2e644a;
+    --border: #e5e1de;
+    --page: 1300px;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body {
+    font-family: 'Quattrocento Sans', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width:100%; display:block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    position: sticky; top:0; z-index:10;
+  }
+  .site-header__inner {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 18px 32px;
+    display: flex; align-items:center; justify-content:space-between;
+  }
+  .brand {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: var(--bg-dark);
+  }
+  .site-nav { display:flex; gap:28px; font-size:13px; letter-spacing:1.5px; text-transform:uppercase; }
+  .site-nav a { color: var(--text-soft); }
+  .site-nav a:hover { color: var(--bg-dark); }
+
+  /* Intro */
+  .intro {
+    text-align:center;
+    padding: 72px 32px 40px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  .intro__kicker {
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--brand); font-weight:700;
+  }
+  .intro h1 {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    letter-spacing: 3px;
+    margin: 12px 0 20px;
+    color: var(--bg-dark);
+  }
+  .intro p {
+    color: var(--text-soft);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* Pillars nav */
+  .pillars {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 32px 48px;
+    display: flex; gap: 10px; flex-wrap:wrap; justify-content:center;
+  }
+  .pill {
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 10px 20px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 14px;
+    color: var(--text);
+    background: #fff;
+    transition: all .2s ease;
+  }
+  .pill:hover { background: var(--bg-dark); color: #fff; border-color: var(--bg-dark); }
+  .pill--active { background: var(--bg-dark); color:#fff; border-color: var(--bg-dark); }
+  .pill__count { font-size: 12px; opacity: .6; }
+
+  /* Hero */
+  .hero {
+    max-width: var(--page);
+    margin: 0 auto 72px;
+    padding: 0 32px;
+  }
+  .hero__card {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 40px;
+    align-items: center;
+    background: var(--bg-soft);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .hero__media { height: 520px; overflow:hidden; }
+  .hero__media img { width:100%; height:100%; object-fit:cover; }
+  .hero__body { padding: 40px 56px 40px 0; }
+  .hero__kicker {
+    font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--brand); font-weight: 700;
+  }
+  .hero h2 {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.15;
+    margin: 16px 0 20px;
+    color: var(--bg-dark);
+  }
+  .hero__meta {
+    font-size: 13px; color: var(--text-soft);
+    display: flex; gap: 14px; align-items:center;
+    margin-bottom: 24px;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: var(--brand);
+    color: #fff;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: .5px;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--brand-hover); }
+
+  /* Section wrapper */
+  .wrap {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  .section-head {
+    display:flex; justify-content:space-between; align-items:end;
+    margin-bottom: 28px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head h2 {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: 1.5px;
+    margin: 0;
+    color: var(--bg-dark);
+  }
+  .section-head .sub { color: var(--text-soft); font-size: 14px; margin-top:4px; }
+
+  /* Latest grid */
+  .latest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 36px 28px;
+    margin-bottom: 96px;
+  }
+
+  /* Topic sections */
+  .topic {
+    margin-bottom: 80px;
+  }
+  .topic__head {
+    display:flex; justify-content:space-between; align-items:end;
+    margin-bottom: 28px; padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topic__title {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: 28px;
+    letter-spacing: 1.5px;
+    margin: 0 0 4px;
+    color: var(--bg-dark);
+  }
+  .topic__sub { color: var(--text-soft); font-size: 14px; margin: 0; }
+  .topic__all {
+    font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--brand); font-weight: 700;
+  }
+  .topic__all:hover { color: var(--brand-hover); }
+  .topic__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+
+  /* Card */
+  .card {
+    display: block;
+    transition: transform .3s ease;
+  }
+  .card:hover { transform: translateY(-4px); }
+  .card:hover .card__title { color: var(--brand); }
+  .card__media {
+    aspect-ratio: 4/3;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+  .card__media img {
+    width:100%; height:100%; object-fit:cover;
+    transition: transform .6s ease;
+  }
+  .card:hover .card__media img { transform: scale(1.04); }
+  .card__body { padding: 16px 4px 0; }
+  .card__cat {
+    display: inline-block;
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--brand); font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .card__title {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.3;
+    color: var(--bg-dark);
+    margin: 0 0 10px;
+    transition: color .2s;
+  }
+  .card__date { font-size: 12px; color: var(--text-soft); }
+
+  /* Newsletter CTA */
+  .newsletter {
+    background: var(--bg-dark);
+    color: var(--text-invert);
+    padding: 80px 32px;
+    text-align: center;
+    margin-top: 40px;
+  }
+  .newsletter__inner { max-width: 640px; margin: 0 auto; }
+  .newsletter h2 {
+    font-family: 'Trirong', serif;
+    font-weight: 400;
+    font-size: 40px;
+    letter-spacing: 2px;
+    margin: 0 0 16px;
+  }
+  .newsletter p { opacity: .8; margin-bottom: 32px; font-size: 16px; }
+  .newsletter__form { display: flex; gap: 0; max-width: 480px; margin: 0 auto; }
+  .newsletter__form input {
+    flex: 1; padding: 16px 20px;
+    border: none; border-radius: 8px 0 0 8px;
+    font-family: inherit; font-size: 15px;
+    background: #fff;
+  }
+  .newsletter__form button {
+    padding: 0 28px;
+    background: var(--brand); color:#fff;
+    border: none; border-radius: 0 8px 8px 0;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    letter-spacing: .5px;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .newsletter__form button:hover { background: var(--brand-hover); }
+
+  /* Footer */
+  .site-footer {
+    background: var(--bg-darker);
+    color: var(--text-invert);
+    padding: 48px 32px;
+    text-align: center;
+    font-size: 13px;
+    opacity: .7;
+  }
+
+  /* Mockup annotation */
+  .mockup-banner {
+    background: #fff3cd;
+    color: #664d03;
+    padding: 10px 32px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #ffe69c;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero__card { grid-template-columns: 1fr; }
+    .hero__media { height: 320px; }
+    .hero__body { padding: 24px 28px 32px; }
+    .latest-grid, .topic__grid { grid-template-columns: 1fr 1fr; }
+    .intro h1 { font-size: 40px; }
+  }
+  @media (max-width: 600px) {
+    .latest-grid, .topic__grid { grid-template-columns: 1fr; }
+    .site-nav { display:none; }
+    .section-head, .topic__head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .newsletter__form { flex-direction: column; gap: 10px; }
+    .newsletter__form input, .newsletter__form button { border-radius: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mockup-banner">
+  Mockup preview — así quedaría <code>/blogs/bies-house-diaries</code> reorganizado por tipo de contenido. Posts reales de Shopify (40).
+</div>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="brand">BIES HOUSE</div>
+    <nav class="site-nav">
+      <a>Tienda</a>
+      <a>Nuestra historia</a>
+      <a style="color:var(--bg-dark); font-weight:700;">Diarios</a>
+      <a>Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<section class="intro">
+  <div class="intro__kicker">Un espacio de exploración, palabra y práctica</div>
+  <h1>BIES HOUSE DIARIES</h1>
+  <p>El diario vivo de nuestro universo. No hablamos de tendencias, sino de lo que perdura: rituales, ideas, ciencia natural y conversaciones en torno al bienestar integral. Desde la Stevia que cultivamos en España hasta lo que elegimos endulzar cada día.</p>
+</section>
+
+<nav class="pillars">
+  <a class="pill pill--active" href="#">Todos <span class="pill__count">40</span></a>
+  <a class="pill" href="#historia">Historia & Origen <span class="pill__count">7</span></a>
+  <a class="pill" href="#ciencia">Ciencia & Nutrición <span class="pill__count">13</span></a>
+  <a class="pill" href="#recetas">Recetas <span class="pill__count">8</span></a>
+  <a class="pill" href="#productos">Productos <span class="pill__count">8</span></a>
+  <a class="pill" href="#rutinas">Rutinas & Lifestyle <span class="pill__count">4</span></a>
+</nav>
+
+<section class="hero">
+  <a href="/blogs/bies-house-diaries/frappe-proteico-cafe-sin-azucar" class="hero__card">
+    <div class="hero__body" style="padding-left:56px;">
+      <div class="hero__kicker">Último artículo · Recetas</div>
+      <h2>Frappé proteico de café: 20 g de proteína, sin azúcar y listo en 5 minutos</h2>
+      <div class="hero__meta">
+        <span>23 abr 2026</span>
+        <span>·</span>
+        <span>5 min de lectura</span>
+      </div>
+      <span class="btn">Leer artículo</span>
+    </div>
+    <div class="hero__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/blog-Frappe.jpg?v=1776936775" alt="Frappé proteico de café: 20 g de proteína, sin azúcar y listo en 5 minutos"></div>
+  </a>
+</section>
+
+<div class="wrap">
+  <div class="section-head">
+    <div>
+      <h2>Lo último</h2>
+      <div class="sub">Los 6 artículos más recientes</div>
+    </div>
+    <a class="topic__all" href="/blogs/bies-house-diaries">Archivo completo →</a>
+  </div>
+  <div class="latest-grid">
+    <a class="card card--normal" href="/blogs/bies-house-diaries/para-de-sobrevivir-a-base-de-cafe">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Cafe-Matcha_93d307b0-f433-4df3-8e63-46ad31582cca.jpg?v=1776338624" alt="Para de sobrevivir a base de café" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Rutinas</span>
+        <h3 class="card__title">Para de sobrevivir a base de café</h3>
+        <span class="card__date">16 abr 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/los-antioxidantes-son-los-guardianes-de-tus-celulas">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Blog-Antioxidantes_BIES.jpg?v=1775735239" alt="Los antioxidantes son los guardianes de tus células" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Ciencia</span>
+        <h3 class="card__title">Los antioxidantes son los guardianes de tus células</h3>
+        <span class="card__date">9 abr 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/por-que-beber-3-4-litros-agua-cada-dia">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/MixBebidas-1_2f1f7c26-44ac-4e04-a4c2-79041876da99.jpg?v=1774524080" alt="¿Sabes por qué deberías de beber 3-4 litros de agua cada día?" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Ciencia</span>
+        <h3 class="card__title">¿Sabes por qué deberías de beber 3-4 litros de agua cada día?</h3>
+        <span class="card__date">26 mar 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/para-quien-es-bies-house">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/productos-primavera.jpg?v=1773935015" alt="¿Para quién es BIES HOUSE?" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Historia</span>
+        <h3 class="card__title">¿Para quién es BIES HOUSE?</h3>
+        <span class="card__date">19 mar 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/que-significa-realmente-que-un-producto-no-lleva-azucares-anadidos">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/sin_azucares.jpg?v=1773314082" alt="¿Qué significa realmente que un producto &quot;no lleva azúcares añadidos&quot;?" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Ciencia</span>
+        <h3 class="card__title">¿Qué significa realmente que un producto &quot;no lleva azúcares añadidos&quot;?</h3>
+        <span class="card__date">12 mar 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/ayuno-intermitente-sin-azucar-bies-house">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Ayuno_intermitente__que_es_como_se_hace_cuales_son_sus_posibles_beneficios_y_cuando_no_deberia_de_realizarse.jpg?v=1772712822" alt="Ayuno intermitente sin renunciar al &quot;dulce&quot;: cómo encajar los productos de BIES HOUSE en tu rutina" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Rutinas</span>
+        <h3 class="card__title">Ayuno intermitente sin renunciar al &quot;dulce&quot;: cómo encajar los productos de BIES HOUSE en tu rutina</h3>
+        <span class="card__date">5 mar 2026</span>
+      </div>
+    </a></div>
+
+  <div id="historia"></div>
+    <section class="topic">
+      <header class="topic__head">
+        <div>
+          <h2 class="topic__title">Historia & Origen</h2>
+          <p class="topic__sub">La marca, la stevia, La Vera. De dónde venimos.</p>
+        </div>
+        <a class="topic__all" href="/blogs/bies-house-diaries/tagged/historia">Ver todo →</a>
+      </header>
+      <div class="topic__grid">
+    <a class="card card--normal" href="/blogs/bies-house-diaries/para-quien-es-bies-house">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/productos-primavera.jpg?v=1773935015" alt="¿Para quién es BIES HOUSE?" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Historia</span>
+        <h3 class="card__title">¿Para quién es BIES HOUSE?</h3>
+        <span class="card__date">19 mar 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/la-historia-detras-de-bies-house-del-campo-a-tu-mesa">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/WhatsApp_Image_2025-12-12_at_15.46.46.jpg?v=1765558350" alt="La historia detrás de BIES HOUSE: de endulzar a Europa a endulzar tu día a día" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Historia</span>
+        <h3 class="card__title">La historia detrás de BIES HOUSE: de endulzar a Europa a endulzar tu día a día</h3>
+        <span class="card__date">12 dic 2025</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/club-bies">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Captura_de_pantalla_2025-09-25_113725_13b44d57-f7d9-422a-ab47-3201cb8eddb1.png?v=1758797508" alt="Club BIES: Únete al cambio que tu cuerpo y tu mente agradecen" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Historia</span>
+        <h3 class="card__title">Club BIES: Únete al cambio que tu cuerpo y tu mente agradecen</h3>
+        <span class="card__date">25 sep 2025</span>
+      </div>
+    </a></div>
+    </section>
+    <section class="topic">
+      <header class="topic__head">
+        <div>
+          <h2 class="topic__title">Ciencia & Nutrición</h2>
+          <p class="topic__sub">Edulcorantes, vitaminas, azúcar. Lo que importa saber.</p>
+        </div>
+        <a class="topic__all" href="/blogs/bies-house-diaries/tagged/ciencia">Ver todo →</a>
+      </header>
+      <div class="topic__grid">
+    <a class="card card--normal" href="/blogs/bies-house-diaries/los-antioxidantes-son-los-guardianes-de-tus-celulas">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Blog-Antioxidantes_BIES.jpg?v=1775735239" alt="Los antioxidantes son los guardianes de tus células" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Ciencia</span>
+        <h3 class="card__title">Los antioxidantes son los guardianes de tus células</h3>
+        <span class="card__date">9 abr 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/por-que-beber-3-4-litros-agua-cada-dia">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/MixBebidas-1_2f1f7c26-44ac-4e04-a4c2-79041876da99.jpg?v=1774524080" alt="¿Sabes por qué deberías de beber 3-4 litros de agua cada día?" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Ciencia</span>
+        <h3 class="card__title">¿Sabes por qué deberías de beber 3-4 litros de agua cada día?</h3>
+        <span class="card__date">26 mar 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/que-significa-realmente-que-un-producto-no-lleva-azucares-anadidos">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/sin_azucares.jpg?v=1773314082" alt="¿Qué significa realmente que un producto &quot;no lleva azúcares añadidos&quot;?" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Ciencia</span>
+        <h3 class="card__title">¿Qué significa realmente que un producto &quot;no lleva azúcares añadidos&quot;?</h3>
+        <span class="card__date">12 mar 2026</span>
+      </div>
+    </a></div>
+    </section>
+    <section class="topic">
+      <header class="topic__head">
+        <div>
+          <h2 class="topic__title">Recetas</h2>
+          <p class="topic__sub">Pancakes, brownies, lattes. Con nuestros productos.</p>
+        </div>
+        <a class="topic__all" href="/blogs/bies-house-diaries/tagged/recetas">Ver todo →</a>
+      </header>
+      <div class="topic__grid">
+    <a class="card card--normal" href="/blogs/bies-house-diaries/frappe-proteico-cafe-sin-azucar">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/blog-Frappe.jpg?v=1776936775" alt="Frappé proteico de café: 20 g de proteína, sin azúcar y listo en 5 minutos" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Recetas</span>
+        <h3 class="card__title">Frappé proteico de café: 20 g de proteína, sin azúcar y listo en 5 minutos</h3>
+        <span class="card__date">23 abr 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/3-caprichos-dulces-fit-con-bies-house-en-minutos-y-sin-remordimientos">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/blog-2_91cac740-a550-4ec1-86b9-37dbadb8b8bd.jpg?v=1771503616" alt="3 caprichos dulces FIT con BIES HOUSE (en minutos y sin remordimientos)" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Recetas</span>
+        <h3 class="card__title">3 caprichos dulces FIT con BIES HOUSE (en minutos y sin remordimientos)</h3>
+        <span class="card__date">19 feb 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/como-saciar-tu-antojo-dulce-sin-azucar-pero-buenisimo">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/blog-pack_desayuno.jpg?v=1770909633" alt="¿Cómo saciar tu antojo dulce? Sin azúcar, pero buenísimo" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Recetas</span>
+        <h3 class="card__title">¿Cómo saciar tu antojo dulce? Sin azúcar, pero buenísimo</h3>
+        <span class="card__date">12 feb 2026</span>
+      </div>
+    </a></div>
+    </section>
+    <section class="topic">
+      <header class="topic__head">
+        <div>
+          <h2 class="topic__title">Productos BIES</h2>
+          <p class="topic__sub">Lanzamientos, novedades y por qué existen.</p>
+        </div>
+        <a class="topic__all" href="/blogs/bies-house-diaries/tagged/productos">Ver todo →</a>
+      </header>
+      <div class="topic__grid">
+    <a class="card card--normal" href="/blogs/bies-house-diaries/la-proteina-que-se-adapta-a-ti">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/proteina-bies-blog.jpg?v=1772108981" alt="La proteína que se adapta a ti" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Productos</span>
+        <h3 class="card__title">La proteína que se adapta a ti</h3>
+        <span class="card__date">26 feb 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/cafe-de-especialidad-o-matcha-bies-house">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Carrusel-Cafe_energizante-_1_64.jpg?v=1770380917" alt="Café o Matcha BIES HOUSE: dos formas de energía sostenida, cero azúcares añadidos" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Productos</span>
+        <h3 class="card__title">Café o Matcha BIES HOUSE: dos formas de energía sostenida, cero azúcares añadidos</h3>
+        <span class="card__date">5 feb 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/te-matcha-ceremonial-beneficios">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Matcha_2.jpg?v=1768566675" alt="Llega el Té Matcha Ceremonial a BIES HOUSE" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Productos</span>
+        <h3 class="card__title">Llega el Té Matcha Ceremonial a BIES HOUSE</h3>
+        <span class="card__date">15 ene 2026</span>
+      </div>
+    </a></div>
+    </section>
+    <section class="topic">
+      <header class="topic__head">
+        <div>
+          <h2 class="topic__title">Rutinas & Lifestyle</h2>
+          <p class="topic__sub">Cómo encaja BIES en tu día a día.</p>
+        </div>
+        <a class="topic__all" href="/blogs/bies-house-diaries/tagged/rutinas">Ver todo →</a>
+      </header>
+      <div class="topic__grid">
+    <a class="card card--normal" href="/blogs/bies-house-diaries/para-de-sobrevivir-a-base-de-cafe">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Cafe-Matcha_93d307b0-f433-4df3-8e63-46ad31582cca.jpg?v=1776338624" alt="Para de sobrevivir a base de café" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Rutinas</span>
+        <h3 class="card__title">Para de sobrevivir a base de café</h3>
+        <span class="card__date">16 abr 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/ayuno-intermitente-sin-azucar-bies-house">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/Ayuno_intermitente__que_es_como_se_hace_cuales_son_sus_posibles_beneficios_y_cuando_no_deberia_de_realizarse.jpg?v=1772712822" alt="Ayuno intermitente sin renunciar al &quot;dulce&quot;: cómo encajar los productos de BIES HOUSE en tu rutina" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Rutinas</span>
+        <h3 class="card__title">Ayuno intermitente sin renunciar al &quot;dulce&quot;: cómo encajar los productos de BIES HOUSE en tu rutina</h3>
+        <span class="card__date">5 mar 2026</span>
+      </div>
+    </a>
+    <a class="card card--normal" href="/blogs/bies-house-diaries/rutina-para-cuidarte-en-navidad">
+      <div class="card__media"><img src="https://cdn.shopify.com/s/files/1/0902/2593/4683/articles/6fee0605340fd866d5b76a90dfe6ecb7.jpg?v=1766060713" alt="Rutina para cuidarte en Navidad" loading="lazy"></div>
+      <div class="card__body">
+        <span class="card__cat">Rutinas</span>
+        <h3 class="card__title">Rutina para cuidarte en Navidad</h3>
+        <span class="card__date">18 dic 2025</span>
+      </div>
+    </a></div>
+    </section>
+</div>
+
+<section class="newsletter">
+  <div class="newsletter__inner">
+    <h2>Suscríbete al diario</h2>
+    <p>Recetas, ciencia y rituales. Una vez por semana. Sin ruido.</p>
+    <form class="newsletter__form" onsubmit="return false;">
+      <input type="email" placeholder="tu@email.com" required>
+      <button type="submit">Suscribirme</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  BIES HOUSE — Biostevera, SL · Stevia cultivada en Extremadura · bieshouse.com
+</footer>
+
+</body>
+</html>
